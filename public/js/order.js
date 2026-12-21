@@ -26,46 +26,59 @@ if (countdownContainer) {
   setInterval(updateCountdown, 1000);
 }
 
-// Render 4 bestseller cards on index.html from data.js
 const homeBestsellersGrid = document.getElementById("home-bestsellers");
 
-if (homeBestsellersGrid && typeof products !== "undefined") {
-  const topItems = products.slice(0, 4);
-  topItems.forEach((item) => {
-    const card = document.createElement("article");
-    card.className = "product-card";
+async function loadHomeBestsellers() {
+  if (!homeBestsellersGrid) return;
+  homeBestsellersGrid.textContent = "Загрузка...";
 
-    const img = document.createElement("img");
-    img.src = item.image;
-    img.alt = item.name;
+  try {
+    const response = await fetch("/api/products");
+    if (!response.ok) throw new Error("Server error");
+    const items = await response.json();
+    homeBestsellersGrid.textContent = "";
 
-    const body = document.createElement("div");
-    body.className = "card-body";
+    items.slice(0, 4).forEach((item) => {
+      const card = document.createElement("article");
+      card.className = "product-card";
 
-    const category = document.createElement("span");
-    category.className = "card-category";
-    category.textContent = item.categoryLabel;
+      const img = document.createElement("img");
+      img.src = item.image;
+      img.alt = item.name;
 
-    const title = document.createElement("h3");
-    title.className = "card-title";
-    title.textContent = item.name;
+      const body = document.createElement("div");
+      body.className = "card-body";
 
-    const price = document.createElement("p");
-    price.className = "card-price";
-    price.textContent = `${item.price.toLocaleString()} ₸`;
+      const category = document.createElement("span");
+      category.className = "card-category";
+      category.textContent = item.categoryLabel;
 
-    const link = document.createElement("a");
-    link.href = "catalog.html";
-    link.className = "btn-outline";
-    link.style.textAlign = "center";
-    link.style.textDecoration = "none";
-    link.textContent = "Смотреть в каталоге";
+      const title = document.createElement("h3");
+      title.className = "card-title";
+      title.textContent = item.name;
 
-    body.append(category, title, price, link);
-    card.append(img, body);
-    homeBestsellersGrid.appendChild(card);
-  });
+      const price = document.createElement("p");
+      price.className = "card-price";
+      price.textContent = `${item.price.toLocaleString()} ₸`;
+
+      const link = document.createElement("a");
+      link.href = "catalog.html";
+      link.className = "btn-outline";
+      link.style.textAlign = "center";
+      link.style.textDecoration = "none";
+      link.textContent = "Смотреть в каталоге";
+
+      body.append(category, title, price, link);
+      card.append(img, body);
+      homeBestsellersGrid.appendChild(card);
+    });
+  } catch (err) {
+    homeBestsellersGrid.textContent = "Не удалось загрузить товары. Проверьте, запущен ли сервер.";
+    console.error(err);
+  }
 }
+
+loadHomeBestsellers();
 
 const notesInput = document.getElementById("order-notes");
 const charCounter = document.getElementById("char-counter");
