@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ramina — Современная женская одежда</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/order.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">RAMINA</a>
+      <nav class="nav" id="nav-menu">
+        <a href="index.html" class="nav-link active">Главная</a>
+        <a href="catalog.html" class="nav-link">Каталог</a>
+        <a href="order.html" class="nav-link">Оформить заказ</a>
+      </nav>
+      <div class="header-actions">
+        <a href="catalog.html" class="fav-badge" aria-label="Избранное">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span id="fav-count">0</span>
+        </a>
+        <button id="theme-toggle" class="icon-btn" aria-label="Переключить тему">
+          <svg id="theme-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button id="burger-btn" class="burger-btn" aria-label="Открыть меню" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-tag">
+            <span class="dot"></span>
+            <span>Коллекция Осень / Зима 2026</span>
+          </div>
+          <h1>Гармония нежности и современного стиля</h1>
+          <p>Бренд Ramina — авторская женская одежда из натуральных тканей для повседневной жизни и особых вечеров.</p>
+          <div class="hero-btns">
+            <a href="catalog.html" class="btn btn-primary">Смотреть коллекцию</a>
+            <a href="order.html" class="btn btn-secondary">Индивидуальный заказ</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong>100%</strong>
+              <span>Натуральные ткани</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <strong>1 200+</strong>
+              <span>Довольных клиентов</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <strong>1–3 дня</strong>
+              <span>Быстрая доставка</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-image-wrap">
+          <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80" alt="Коллекция Ramina">
+          <div class="floating-card">
+            <span class="fc-label">Хит продаж</span>
+            <p class="fc-title">Шёлковое платье «Айша»</p>
+            <span class="fc-price">28 500 ₸</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Extra Feature: Countdown Timer Banner -->
+    <section class="promo-section container">
+      <div class="promo-banner">
+        <div class="promo-text">
+          <span class="badge-light">Специальное предложение</span>
+          <h2>До конца скидки -20% на новую коллекцию осталось:</h2>
+        </div>
+        <div class="countdown" id="promo-countdown">
+          <div class="time-box">
+            <span id="cd-days">00</span>
+            <small>дней</small>
+          </div>
+          <div class="time-box">
+            <span id="cd-hours">00</span>
+            <small>часов</small>
+          </div>
+          <div class="time-box">
+            <span id="cd-mins">00</span>
+            <small>минут</small>
+          </div>
+          <div class="time-box">
+            <span id="cd-secs">00</span>
+            <small>секунд</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bestsellers Preview (1 col on phone, 2 cols on tablet, 4 cols on desktop) -->
+    <section class="bestsellers container">
+      <div class="section-header">
+        <h2 class="section-title">Популярные модели</h2>
+        <a href="catalog.html" class="text-link">Смотреть все &rarr;</a>
+      </div>
+      <div class="products-grid" id="home-bestsellers"></div>
+    </section>
+
+    <!-- Brand Advantages with SVG Icons -->
+    <section class="features container">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <h3>Натуральные ткани</h3>
+        <p>Используем только 100% лён, органический хлопок и натуральный шёлк.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/>
+          </svg>
+        </div>
+        <h3>Авторский крой</h3>
+        <p>Каждая модель создаётся так, чтобы идеально садиться по любой фигуре.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+          </svg>
+        </div>
+        <h3>Быстрая доставка</h3>
+        <p>Доставляем заказы по всем городам Казахстана в течение 1–3 рабочих дней.</p>
+      </div>
+    </section>
+
+    <!-- Extra Feature: Accordion (FAQ) -->
+    <section class="faq-section container">
+      <h2 class="section-title">Часто задаваемые вопросы</h2>
+      <div class="accordion" id="faq-accordion">
+        <div class="accordion-item">
+          <button class="accordion-header">Как правильно подобрать размер?</button>
+          <div class="accordion-body">
+            <p>Наши изделия соответствуют стандартной европейской размерной сетке (XS, S, M, L). При подтверждении заказа стилист уточнит ваши параметры.</p>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-header">Возможен ли возврат или обмен товара?</button>
+          <div class="accordion-body">
+            <p>Да, вы можете обменять или вернуть изделие в течение 14 дней с момента получения при сохранении товарного вида и бирок.</p>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-header">Сколько времени занимает доставка?</button>
+          <div class="accordion-body">
+            <p>По Алматы и Астане доставка курьером занимает 1 рабочий день, в другие регионы Казахстана — от 2 до 4 рабочих дней.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Extra Feature: Scroll-to-top button -->
+  <button id="scroll-top-btn" class="scroll-top hidden" aria-label="Наверх">&uarr;</button>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 RAMINA. Все права защищены.</p>
+    </div>
+  </footer>
+</body>
+</html>
