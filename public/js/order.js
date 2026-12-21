@@ -160,12 +160,12 @@ if (orderForm) {
     if (!isValid) return;
 
     // Data for the server
-    const payload = {
-      customerName: nameVal,
-      email: emailVal,
-      deliveryDate: dateVal,
-      quantity: qtyVal,
-      notes: notesInput.value.trim()
+        const payload = {
+      customer_name: nameVal,
+      customer_email: emailVal,
+      delivery_date: dateVal,
+      item_qty: qtyVal,
+      order_notes: notesInput.value.trim()
     };
 
     submitBtn.disabled = true;
