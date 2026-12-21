@@ -17,8 +17,6 @@
 | Жұмабек Инабат | Страница заказа: форма с проверкой и отправкой на сервер, FAQ | `public/order.html`, `public/js/order.js` (форма) |
 | Все вместе | Общие стили и адаптив, меню и тема, сервер, база данных, админ-панель, README | `public/css/styles.css`, `public/js/common.js`, `server.js`, `database/`, `public/admin.html`, `public/js/admin.js` |
 
-> Перед отправкой замените «Имя Фамилия 1/2/3» на реальные имена и поправьте строку «Все вместе»: укажите, кто именно делал сервер, базу данных и админ-панель.
-
 ## 3. Таблица исправлений (Fixes)
 
 | Feedback (what was wrong) | What we changed | File(s) |
