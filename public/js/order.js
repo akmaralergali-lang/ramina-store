@@ -79,6 +79,18 @@ async function loadHomeBestsellers() {
 }
 
 loadHomeBestsellers();
+// Extra Feature: FAQ Accordion
+const faqAccordion = document.getElementById("faq-accordion");
+
+if (faqAccordion) {
+  const headers = faqAccordion.querySelectorAll(".accordion-header");
+  headers.forEach((header) => {
+    header.addEventListener("click", () => {
+      const item = header.parentElement;
+      item.classList.toggle("active");
+    });
+  });
+}
 
 const accordionItems = document.querySelectorAll(".accordion-item");
 accordionItems.forEach((item) => {
